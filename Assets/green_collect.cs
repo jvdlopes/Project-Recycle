@@ -19,8 +19,8 @@ public class green_collect : MonoBehaviour
     {
         if (other.CompareTag("green_trash"))
         {
-            ScoreManager.AddPoint();
             Destroy(other.gameObject);
+            ScoreManager.AddPoint();
         }
     }
 }

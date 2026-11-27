@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using TMPro;
 using UnityEngine.SocialPlatforms.Impl;
@@ -5,17 +6,25 @@ using Unity.Collections;
 
 public class ScoreManager : MonoBehaviour
 {
+    private static readonly string[] TrashTags = { "blue_trash", "black_trash", "green_trash" };
     private static ScoreManager instance;
 
     public static int Score { get; private set; }
+    public static int BestScore { get; private set; }
+    // public static int BestScore = 0;
 
     [SerializeField] private TMP_Text temp_score;
+    [SerializeField] private TMP_Text best_score;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private spawner spawnerReference;
+    [SerializeField] private startButton startButton;
 
     private const float CountdownDuration = 30f;
     private float timeRemaining;
     private int displayedSeconds = -1;
+    private bool gameStarted = false;
+    private int spawnCount = 3;
+    private bool spawnCheckPending;
 
     private void Awake()
     {
@@ -28,11 +37,8 @@ public class ScoreManager : MonoBehaviour
 
         instance = this;
         Score = 0;
-        for(int x=0; x<=2; x++)
-        {
-            TriggerSpawn();
-        }
-        timeRemaining = CountdownDuration;
+        BestScore = 0;
+        timeRemaining = 0f;
         UpdateScoreText();
         if (timerText == null)
         {
@@ -46,14 +52,28 @@ public class ScoreManager : MonoBehaviour
 
     private void Update()
     {
-        if (timeRemaining <= 0f)
+        if (gameStarted)
         {
-            ClearTrash();
-            return;
+            timeRemaining = Mathf.Max(0f, timeRemaining - Time.deltaTime);
+            UpdateTimerText();  
+            if (timeRemaining <= 0f)
+            {
+                gameStarted = false;
+                ClearTrash();
+                startButton.ShowMenu();
+            }
         }
+    }
 
-        timeRemaining = Mathf.Max(0f, timeRemaining - Time.deltaTime);
+    public void StartGame()
+    {
+        timeRemaining = CountdownDuration;
+        Score = 0;
+        spawnCount = 3;
+        UpdateScoreText();
         UpdateTimerText();
+        gameStarted = true;
+        TriggerSpawn();
     }
 
     public static void AddPoint()
@@ -70,8 +90,9 @@ public class ScoreManager : MonoBehaviour
         }
 
         Score++;
+        BestScore = Mathf.Max(Score, BestScore);
         instance.UpdateScoreText();
-        instance.TriggerSpawn();
+        instance.QueueSpawnIfNoTrash();
     }
 
     private void UpdateScoreText()
@@ -83,6 +104,7 @@ public class ScoreManager : MonoBehaviour
         }
 
         temp_score.text = "Current Score: " + Score;
+        best_score.text = "Best Score: " + BestScore;
     }
 
     private void UpdateTimerText()
@@ -105,19 +127,58 @@ public class ScoreManager : MonoBehaviour
             return;
         }
 
-        spawnerReference.SpawnObject();
+        for (int i = 0; i < spawnCount; i++)
+        {
+            spawnerReference.SpawnObject();
+        }
+
+        spawnCount++;
     }
 
     public static void ClearTrash()
     {
-        string[] trashTags = { "blue_trash", "black_trash", "green_trash" };
-        foreach (string trashTag in trashTags)
+        foreach (string trashTag in TrashTags)
         {
             GameObject[] trashObjects = GameObject.FindGameObjectsWithTag(trashTag);
             foreach (GameObject trashObject in trashObjects)
             {
                 Destroy(trashObject);
             }
+        }
+    }
+
+    private static bool HasTrash()
+    {
+        foreach (string trashTag in TrashTags)
+        {
+            if (GameObject.FindGameObjectsWithTag(trashTag).Length > 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void QueueSpawnIfNoTrash()
+    {
+        if (spawnCheckPending)
+        {
+            return;
+        }
+
+        spawnCheckPending = true;
+        StartCoroutine(SpawnIfNoTrashRemains());
+    }
+
+    private IEnumerator SpawnIfNoTrashRemains()
+    {
+        yield return null;
+        spawnCheckPending = false;
+
+        if (timeRemaining > 0f && !HasTrash())
+        {
+            TriggerSpawn();
         }
     }
 }
