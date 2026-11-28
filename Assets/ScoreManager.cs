@@ -11,10 +11,12 @@ public class ScoreManager : MonoBehaviour
 
     public static int Score { get; private set; }
     public static int BestScore { get; private set; }
+    public static int Lives { get; private set; }
     // public static int BestScore = 0;
 
     [SerializeField] private TMP_Text temp_score;
     [SerializeField] private TMP_Text best_score;
+    [SerializeField] private TMP_Text lives_counter;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private spawner spawnerReference;
     [SerializeField] private startButton startButton;
@@ -38,6 +40,7 @@ public class ScoreManager : MonoBehaviour
         instance = this;
         Score = 0;
         BestScore = 0;
+        Lives = 0;
         timeRemaining = 0f;
         UpdateScoreText();
         if (timerText == null)
@@ -63,6 +66,13 @@ public class ScoreManager : MonoBehaviour
                 startButton.ShowMenu();
             }
         }
+        else
+        {
+            ClearTrash();
+            timeRemaining = 0;
+            UpdateTimerText();
+            startButton.ShowMenu();
+        }
     }
 
     public void StartGame()
@@ -70,6 +80,8 @@ public class ScoreManager : MonoBehaviour
         timeRemaining = CountdownDuration;
         Score = 0;
         spawnCount = 3;
+        Lives = 3;
+        UpdateLivesText();
         UpdateScoreText();
         UpdateTimerText();
         gameStarted = true;
@@ -95,6 +107,25 @@ public class ScoreManager : MonoBehaviour
         instance.QueueSpawnIfNoTrash();
     }
 
+    public static void LoseLife()
+    {
+        if (instance == null)
+        {
+            Debug.LogError("Add a ScoreManager component to the scene before losing lives.");
+            return;
+        }
+
+        Lives--;
+        instance.UpdateLivesText();
+
+        if (Lives == 0)
+        {
+            instance.gameStarted = false;
+            return;
+        }
+        instance.QueueSpawnIfNoTrash();
+    }
+
     private void UpdateScoreText()
     {
         if (temp_score == null)
@@ -103,8 +134,25 @@ public class ScoreManager : MonoBehaviour
             return;
         }
 
+        if (best_score == null)
+        {
+            Debug.LogError("Assign the score TextMeshPro object to Score Manager's Best Score field.", this);
+            return;
+        }
+
         temp_score.text = "Current Score: " + Score;
         best_score.text = "Best Score: " + BestScore;
+    }
+
+    private void UpdateLivesText()
+    {
+        if (lives_counter == null)
+        {
+            Debug.LogError("Assign the lives TextMeshPro object to Score Manager's Lives Counter field.", this);
+            return;
+        }
+
+        lives_counter.text = "Lives: " + Lives;
     }
 
     private void UpdateTimerText()

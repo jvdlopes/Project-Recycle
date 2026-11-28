@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class black_collect : MonoBehaviour
 {
+    private static readonly string[] TrashTags = { "blue_trash", "green_trash" };
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,6 +23,17 @@ public class black_collect : MonoBehaviour
         {
             Destroy(other.gameObject);
             ScoreManager.AddPoint();
+        }
+        else
+        {
+            foreach (string trashTag in TrashTags)
+                {
+                    if (other.CompareTag(trashTag))
+                    {
+                        Destroy(other.gameObject);
+                        ScoreManager.LoseLife();
+                    }
+                }
         }
     }
 }
