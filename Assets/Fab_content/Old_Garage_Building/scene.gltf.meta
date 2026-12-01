@@ -1,0 +1,103 @@
+fileFormatVersion: 2
+guid: 8fd8f511fcce0ae4e9a33a7a888050ba
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\Fab_content\Old_Garage_Building\scene.bin
+    assetPath: Assets\Fab_content\Old_Garage_Building\scene.bin
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood01_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood01_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood01_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood01_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood01_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood01_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Painted01_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Painted01_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Painted01_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Painted01_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Painted01_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Painted01_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood04_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood04_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood04_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood04_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood04_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood04_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood03_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood03_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood03_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood03_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Wood03_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Wood03_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Ground01_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Ground01_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Ground01_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Ground01_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Ground01_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Ground01_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Ground02_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Ground02_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Ground02_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Ground02_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Ground02_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Ground02_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\BlockReplace_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\BlockReplace_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\BlockReplace_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\BlockReplace_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Block02_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Block02_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Block02_metallicRoughness.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Block02_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\Block02_normal.png
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\Block02_normal.png
+  - type: 1
+    originalUri: Assets\Fab_content\Old_Garage_Building\textures\GarageSign_baseColor.jpeg
+    assetPath: Assets\Fab_content\Old_Garage_Building\textures\GarageSign_baseColor.jpeg
+  reportItems: []
