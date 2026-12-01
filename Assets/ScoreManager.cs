@@ -63,15 +63,16 @@ public class ScoreManager : MonoBehaviour
             {
                 gameStarted = false;
                 ClearTrash();
-                startButton.ShowMenu();
+                startButton.ShowMenu(score: Score, lives: Lives, bestScore: BestScore);
             }
         }
         else
         {
+            // return;
             ClearTrash();
             timeRemaining = 0;
             UpdateTimerText();
-            startButton.ShowMenu();
+            // startButton.ShowMenu();
         }
     }
 
@@ -121,6 +122,14 @@ public class ScoreManager : MonoBehaviour
         if (Lives == 0)
         {
             instance.gameStarted = false;
+            ClearTrash();
+            if (instance.startButton == null)
+            {
+                Debug.LogError("Assign a Start Button component to Score Manager's Start Button field.", instance);
+                return;
+            }
+
+            instance.startButton.ShowMenu(score: Score, lives: Lives, bestScore: BestScore);
             return;
         }
         instance.QueueSpawnIfNoTrash();
