@@ -2,14 +2,25 @@ using UnityEngine;
 
 public class spawner : MonoBehaviour
 {
-    [SerializeField] private GameObject capsule;
-    [SerializeField] private GameObject coffeeCup;
-
-    [SerializeField] private GameObject sphere;
-
-
-    [SerializeField] private GameObject cylinder;
+    [SerializeField] private GameObject sardineTin;
     [SerializeField] private GameObject cupLid;
+    [SerializeField] private GameObject straws;
+    [SerializeField] private GameObject sprayPaint;
+    [SerializeField] private GameObject paintCan;
+
+
+    [SerializeField] private GameObject waterBottle;
+    [SerializeField] private GameObject can;
+    [SerializeField] private GameObject bleachBottle;
+    [SerializeField] private GameObject juicebox;
+    [SerializeField] private GameObject paperBall;
+
+
+    [SerializeField] private GameObject pizza;
+    [SerializeField] private GameObject coffeeCup;
+    [SerializeField] private GameObject bananaPeel;
+    [SerializeField] private GameObject dirtyPlate;
+    [SerializeField] private GameObject woodenFork;
 
 
     public void recievetrigger()
@@ -35,29 +46,51 @@ public class spawner : MonoBehaviour
 
     private GameObject GetPrefabForTrash(string trash)
     {
-        int rng = Random.Range(0, 2);
+        int rng = Random.Range(0, 5);
         switch (trash)
         {
-            case "green_trash":
-                if (rng == 0)
+            case "black_trash":
+                switch (rng)
                 {
-                    return coffeeCup;
-                }
-                else
-                {
-                    return capsule;
+                    case 0:
+                        return straws;
+                    case 1:
+                        return sardineTin;
+                    case 2:
+                        return sprayPaint;
+                    case 3:
+                        return cupLid;
+                    default:
+                        return paintCan;
                 }
             case "blue_trash":
-                return sphere;
-            case "black_trash":
-                if (rng == 0)
+                switch (rng)
                 {
-                    return cylinder;
+                    case 0:
+                        return waterBottle;
+                    case 1:
+                        return can;
+                    case 2:
+                        return juicebox;
+                    case 3:
+                        return paperBall;
+                    default:
+                        return bleachBottle;
                 }
-                else
-                {
-                    return cupLid;
-                }
+            case "green_trash":
+                switch (rng)
+                    {
+                        case 0:
+                            return pizza;
+                        case 1:
+                            return bananaPeel;
+                        case 2:
+                            return dirtyPlate;
+                        case 3:
+                            return woodenFork;
+                        default:
+                            return coffeeCup;
+                    }
             default:
                 return null;
         }
