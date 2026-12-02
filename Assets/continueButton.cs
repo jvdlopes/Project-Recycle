@@ -30,7 +30,7 @@ public class continueButton : MonoBehaviour
         switch (PageIndex)
         {
             case 0:
-                storyText.text = "Hello! \nWelcome to your new job as a trash collector! \nYour goal is to sort the trash into the correct bins.";
+                storyText.text = "Hello! \nWelcome to your new job as a trash sorter! \nYour goal is to sort the trash into the correct bins.";
                 break;
             case 1:
                 storyText.text = "In front of you, you'll see three bins: a blue bin for recyclables, a black bin for general waste, and a green bin for compostable items.";
