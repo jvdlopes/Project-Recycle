@@ -15,7 +15,14 @@ public class startButton : MonoBehaviour
 
     public void ShowMenu(int score, int lives, int bestScore)
     {
-        resultText.text = $"You scored {score} points!\n You made {3 - lives} mistakes!\nYour best score is {bestScore} points!";
+        if (bestScore >= 10)
+        {
+            resultText.text = $"You scored {score} points!\nYou made {3 - lives} mistakes\nYour best score is {bestScore} points!\nYou are the employee of the month!";
+        }
+        else
+        {
+            resultText.text = $"You scored {score} points!\nYou made {3 - lives} mistakes\nYour best score is {bestScore} points!";
+        }
         canvasToHide.gameObject.SetActive(true);
     }
 

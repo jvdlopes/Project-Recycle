@@ -20,6 +20,7 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private spawner spawnerReference;
     [SerializeField] private startButton startButton;
+    [SerializeField] private employeeName employeeNameReference;
 
     private const float CountdownDuration = 30f;
     private float timeRemaining;
@@ -63,6 +64,10 @@ public class ScoreManager : MonoBehaviour
             {
                 gameStarted = false;
                 ClearTrash();
+                if(BestScore >= 10)
+                {
+                    instance.employeeNameReference.SetName();
+                }
                 startButton.ShowMenu(score: Score, lives: Lives, bestScore: BestScore);
             }
         }
@@ -128,7 +133,10 @@ public class ScoreManager : MonoBehaviour
                 Debug.LogError("Assign a Start Button component to Score Manager's Start Button field.", instance);
                 return;
             }
-
+            if(BestScore >= 10)
+            {
+                instance.employeeNameReference.SetName();
+            }
             instance.startButton.ShowMenu(score: Score, lives: Lives, bestScore: BestScore);
             return;
         }

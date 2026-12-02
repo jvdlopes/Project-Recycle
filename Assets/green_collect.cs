@@ -18,21 +18,24 @@ public class green_collect : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("green_trash"))
+        GameObject trash = other.transform.root.gameObject;
+
+        if (trash.CompareTag("green_trash"))
         {
-            Destroy(other.gameObject);
+            Destroy(trash);
             ScoreManager.AddPoint();
         }
         else
         {
             foreach (string trashTag in TrashTags)
+            {
+                if (trash.CompareTag(trashTag))
                 {
-                    if (other.CompareTag(trashTag))
-                    {
-                        Destroy(other.gameObject);
-                        ScoreManager.LoseLife();
-                    }
+                    Destroy(trash);
+                    ScoreManager.LoseLife();
+                    break;
                 }
+            }
         }
     }
 }
